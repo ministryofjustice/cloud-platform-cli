@@ -17,7 +17,7 @@ func CreateTemplatePrototype() error {
 
 	proto, err := promptUserForPrototypeValues()
 	if err != nil {
-		return (err)
+		return err
 	}
 
 	err = createPrototypeFiles(proto)

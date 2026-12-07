@@ -29,6 +29,7 @@ var EKS_SYSTEM_NAMESPACES = []string{
 	"cloud-platform-label-pods",
 	"cloud-platform-github-teams-filter",
 	"amazon-guardduty",
+	"envoy-gateway-system",
 }
 
 // DestroyComponents will destroy the Cloud Platform specific components on top of a running cluster. At this point your

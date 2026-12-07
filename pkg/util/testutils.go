@@ -12,7 +12,7 @@ func FileContainsString(t *testing.T, filename string, searchString string) {
 		t.Errorf("Unexpected error: %s", err)
 	}
 
-	if !(strings.Contains(string(contents), searchString)) {
+	if !strings.Contains(string(contents), searchString) {
 		t.Errorf("Didn't find string: %s in file: %s", searchString, filename)
 	}
 }

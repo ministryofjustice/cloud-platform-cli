@@ -338,7 +338,7 @@ func (a *Apply) applyNamespace(namespace string) error {
 		return nil
 	}
 
-	if (a.Options.EnableApplySkip) && (applySkipExists(repoPath)) {
+	if a.Options.EnableApplySkip && applySkipExists(repoPath) {
 		log.Printf("Namespace %s has a apply skip file, skipping apply", namespace)
 		// We don't want to return an error here so we softly fail.
 		return nil
