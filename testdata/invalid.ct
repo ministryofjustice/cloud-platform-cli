@@ -2,3 +2,34 @@ $ cloud-platform invalid --> FAIL
 Error: unknown command "invalid" for "cloud-platform"
 Run 'cloud-platform --help' for usage.
 Error: unknown command "invalid" for "cloud-platform"
+
+$ cloud-platform environment prototype create --skip-version-check --> FAIL
+Error: unknown command "prototype" for "cloud-platform environment"
+Usage:
+  cloud-platform environment [flags]
+  cloud-platform environment [command]
+
+Available Commands:
+  apply             Perform a terraform apply and kubectl apply for a given namespace
+  bump-module       Bump all specified module versions
+  create            Create an environment
+  destroy           Perform a terraform destroy and kubectl delete for a given namespace
+  divergence        Check for divergence between the environments repository and the cluster
+  ecr               Add an ECR to a namespace
+  namespace-tags    Manage mandatory tags in cloud-platform-environments namespace resource files for aws providers
+  plan              Perform a terraform plan and kubectl apply --dry-run=client for a given namespace using either -namespace flag or the
+	the namespace in the given PR Id/Number
+  rds               Add an RDS instance to a namespace
+  rds-drift-checker Detect and correct RDS engine version drift from a CSV file in S3 or locally
+  s3                Add a S3 bucket to a namespace
+  serviceaccount    Add a serviceaccount to a namespace
+
+Flags:
+  -h, --help   help for environment
+
+Global Flags:
+      --skip-version-check   don't check for updates
+
+Use "cloud-platform environment [command] --help" for more information about a command.
+
+Error: unknown command "prototype" for "cloud-platform environment"
