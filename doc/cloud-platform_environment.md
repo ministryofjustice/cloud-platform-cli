@@ -26,7 +26,6 @@ Cloud Platform Environment actions
 * [cloud-platform environment namespace-tags](cloud-platform_environment_namespace-tags.md)	 - Manage mandatory tags in cloud-platform-environments namespace resource files for aws providers
 * [cloud-platform environment plan](cloud-platform_environment_plan.md)	 - Perform a terraform plan and kubectl apply --dry-run=client for a given namespace using either -namespace flag or the
 	the namespace in the given PR Id/Number
-* [cloud-platform environment prototype](cloud-platform_environment_prototype.md)	 - Create a gov.uk prototype kit site on the cloud platform
 * [cloud-platform environment rds](cloud-platform_environment_rds.md)	 - Add an RDS instance to a namespace
 * [cloud-platform environment rds-drift-checker](cloud-platform_environment_rds-drift-checker.md)	 - Detect and correct RDS engine version drift from a CSV file in S3 or locally
 * [cloud-platform environment s3](cloud-platform_environment_s3.md)	 - Add a S3 bucket to a namespace

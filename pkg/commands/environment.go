@@ -39,7 +39,6 @@ func addEnvironmentCmd(topLevel *cobra.Command) {
 		environmentDivergenceCmd,
 		environmentEcrCmd,
 		environmentPlanCmd,
-		environmentPrototypeCmd,
 		environmentRdsCmd,
 		environmentS3Cmd,
 		environmentSvcCmd,
@@ -55,7 +54,6 @@ func addEnvironmentCmd(topLevel *cobra.Command) {
 	environmentRdsCmd.AddCommand(environmentRdsCreateCmd)
 	environmentS3Cmd.AddCommand(environmentS3CreateCmd)
 	environmentSvcCmd.AddCommand(environmentSvcCreateCmd)
-	environmentPrototypeCmd.AddCommand(environmentPrototypeCreateCmd)
 
 	// flags
 	environmentApplyCmd.Flags().BoolVar(&optFlags.AllNamespaces, "all-namespaces", false, "Apply all namespaces with -all-namespaces")
@@ -114,9 +112,12 @@ func addEnvironmentCmd(topLevel *cobra.Command) {
 }
 
 var environmentCmd = &cobra.Command{
-	Use:    "environment",
-	Short:  `Cloud Platform Environment actions`,
-	PreRun: upgradeIfNotLatest,
+	Use:   "environment",
+	Short: `Cloud Platform Environment actions`,
+	Args:  cobra.NoArgs,
+	RunE: func(cmd *cobra.Command, args []string) error {
+		return cmd.Help()
+	},
 }
 
 var environmentCreateCmd = &cobra.Command{
@@ -356,39 +357,6 @@ var environmentSvcCreateCmd = &cobra.Command{
 	PreRun: upgradeIfNotLatest,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		if err := environment.CreateTemplateServiceAccount(); err != nil {
-			return err
-		}
-
-		return nil
-	},
-}
-
-var environmentPrototypeCmd = &cobra.Command{
-	Use:   "prototype",
-	Short: `Create a gov.uk prototype kit site on the cloud platform`,
-	Example: heredoc.Doc(`
-	> cloud-platform environment prototype
-	`),
-	PreRun: upgradeIfNotLatest,
-}
-
-var environmentPrototypeCreateCmd = &cobra.Command{
-	Use:   "create",
-	Short: `Create an environment to host gov.uk prototype kit site on the cloud platform`,
-	Long: `
-Create a namespace folder and files in an existing prototype github repository to host a Gov.UK
-Prototype Kit website on the Cloud Platform.
-
-The namespace name should be your prototype github repository name:
-
-  https://github.com/ministryofjustice/[repository name]
-	`,
-	Example: heredoc.Doc(`
-	> cloud-platform environment prototype create
-	`),
-	PreRun: upgradeIfNotLatest,
-	RunE: func(cmd *cobra.Command, args []string) error {
-		if err := environment.CreateTemplatePrototype(); err != nil {
 			return err
 		}
 
